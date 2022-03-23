@@ -32,6 +32,21 @@ Deep Learning usually has higher accuracy than traditional learning algorithm
 > 1. Convolutional Neural Network (CNN) applied to Computer Vision field
 > 2. Recurrent Neural Network (RNN) applied to Natural Language Processing field
 
+# Image Classification
+What is the challenging for Image Classification?
+1. Semantic gap (computer sees images as a grid of numbers between [0,255], usually RGB channels 8 bit, Grayscale 14 bit)
+2. Viewpoint
+3. Lighting conditions
+4. Deformation
+5. Occlusion (target object hide from some other objects)
+6. Background clutter (e.g animals and ground have same color)
+7. Intraclass variation
 
+Traditional Machine Learning Approach is based on:
+1. create a large dataset of images with corresponding annotation (target label, usually use one-hot encoding)
+2. train a classifier using machine learning
+3. evaluate the classifier on unseen image
 
+<img width="649" alt="image" src="https://user-images.githubusercontent.com/19599458/159603985-384c12c6-1681-4668-b28e-b8b4855a1092.png">
+[by Mathias Unberath EN.601.482]
 
