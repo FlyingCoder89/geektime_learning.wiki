@@ -8,7 +8,6 @@
 7. [Big Data](https://github.com/dwu12/rice-learn/wiki/Big-Data)
 8. [Linux](https://github.com/dwu12/rice-learn/wiki/Linux)
 9. [Shell](https://github.com/dwu12/rice-learn/wiki/Shell)
-10. [Markdown](https://github.com/dwu12/rice-learn/wiki/Markdown)
-11. [Java](https://github.com/dwu12/rice-learn/wiki/Java)
+10. [Java](https://github.com/dwu12/rice-learn/wiki/Java)
 
 Website will be host in the future
