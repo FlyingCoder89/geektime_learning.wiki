@@ -1,3 +1,7 @@
+4 Types of Statistical Learning: 
+> <img width="596" alt="image" src="https://user-images.githubusercontent.com/19599458/159750394-7d840caa-3417-4ee9-aedb-da657ff5b680.png">
+
+
 # Supervised Learning
 ## Linear Regression
 ## Logistic Regression
@@ -12,4 +16,6 @@
 # Unsupervised Learning
 ## K-Means
 ## PCA
+# Semi-Supervised Learning
+# Reinforcement Learning
 # Basic workflow
