@@ -47,6 +47,13 @@ Traditional Machine Learning Approach is based on:
 2. train a classifier using machine learning
 3. evaluate the classifier on unseen image
 
-<img width="649" alt="image" src="https://user-images.githubusercontent.com/19599458/159603985-384c12c6-1681-4668-b28e-b8b4855a1092.png">
-[by Mathias Unberath EN.601.482]
+<img width="652" alt="image" src="https://user-images.githubusercontent.com/19599458/159604720-67c7cc1b-7683-4cee-90d4-ede7d9b7e547.png"> -by Mathias Unberath EN.601.482
+
+**Challenge**: 
+1. Images exhibit lots of variation
+2. Template assumption is difficult to justify
+(we need higher-level representation of images via feature extraction, However, feature engineering needs strong domain knowledge)
+
+Several Loss functions for classification:
+$L = \frac{1}{2}$
 
