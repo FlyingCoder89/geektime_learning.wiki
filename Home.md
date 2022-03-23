@@ -1,4 +1,4 @@
-# Topics for you to get start as a data scientist
+# Topics for you to get started as a data scientist
 1. [Python](https://github.com/dwu12/rice-learn/wiki/Python)
 2. [Statistic](https://github.com/dwu12/rice-learn/wiki/Statistic)
 3. [A/B Test](https://github.com/dwu12/rice-learn/wiki/AB-Test)
