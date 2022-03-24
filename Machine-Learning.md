@@ -21,10 +21,76 @@ Relations between Machine Learning and Statistics:
 
 # Supervised Learning
 
-**Supervised Learning**is to learn a function given a set of (input, output) examples, The key assumption is that we have access to true outputs (target value / labels)
+**Supervised Learning** is to learn a function given a set of (input, output) examples, The key assumption is that we have access to true outputs (target value / labels)
 
 ## Linear Regression
+
+**Linear Regression:** Use Ordinary Least Square (OLS) method to estimate the unknown parameters in a linear regression model
+
+Linear Regression usually has the following form: 
+
+<img width="134" alt="image" src="https://user-images.githubusercontent.com/19599458/159810738-14f0e168-c180-49fc-b18b-99ed603dcb79.png">
+
+Where the predict value has the form: 
+<img width="72" alt="image" src="https://user-images.githubusercontent.com/19599458/159811208-a4d46fc0-2ca7-4768-8899-1577fdeef080.png">
+
+Under OSL method, we have have a estimate value of parameter as: 
+
+<img width="200" alt="image" src="https://user-images.githubusercontent.com/19599458/159811337-8a82ef50-323e-4176-bdb4-e8e61f57345a.png">
+
+Here is the code for scikit-learn: 
+
+```
+from sklearn.linear_model import LinearRegression
+X = # define your X here
+y = # define your y here
+reg = LinearRegression().fit(X, y)
+reg.score(X, y) # The coefficient of determination R^2
+
+reg.predict(new_x) # define your new_x here, usually be validation_x or test_x
+```
+
 ## Logistic Regression
+
+**Logistic regression** is a statistical model that in its basic form uses a logistic function to model a binary dependent variable, although many more complex extensions exist. - [Logistic Regression Wikipedia](https://en.wikipedia.org/wiki/Logistic_regression#:~:text=Logistic%20regression%20is%20a%20statistical,a%20form%20of%20binary%20regression).
+
+Then essence of logistic regression is the combination of linear regression with a link function (sigmoid function), think about why we need logistic regression: In linear regression, we know that our target value is continuous and not bounded, what if we our target value is discrete value with a [0,1] distribution? Two way to alter linear regression:
+> * redefine x to make y in range(0,1)
+> * apply some function to y to make it in range(0,1), obviously this is easy to apply. That function is called a link function (usually be sigmoid function)
+
+Let's first take a look at sigmoid function: 
+
+<img width="310" alt="image" src="https://user-images.githubusercontent.com/19599458/159813265-62ae739b-b82d-4467-a8bb-0a33d9ed464c.png">
+
+It has a nice property to bound the data between [0,1]
+
+![image](https://user-images.githubusercontent.com/19599458/159813333-c061af16-0883-4b07-97cc-0f9bf9e1c7c4.png)
+
+By replacing x as 
+<img width="61" alt="image" src="https://user-images.githubusercontent.com/19599458/159813490-f3bd6730-3c34-4490-b0c4-b4b03b9dc8b5.png">
+, we have
+
+<img width="232" alt="image" src="https://user-images.githubusercontent.com/19599458/159813431-f695b4b9-4a09-4cce-a9b5-1d93bdf4480e.png">
+
+**Logistic Regression can also deal with multiclass case.**
+> 1. Use one-vs-rest scheme (this can be treated as a binary classification)
+> 2. Use cross-entropy loss for multi-class
+
+Unlike linear regression, logistic regression doesn't have a closed form to solve parameters. Instead, we need local search algorithm like newton method: here f(x) is the cost function of the model
+
+<img width="201" alt="image" src="https://user-images.githubusercontent.com/19599458/159815539-6e8a2b0c-5e78-4a51-a547-b711b433d8f2.png">
+
+Scikit-Learn Code for Logistic Regression
+
+```
+from sklearn.linear_model import LogisticRegression
+X = # define your X here
+y = # define your y here
+clf = LogisticRegression(random_state=0).fit(X, y)
+clf.predict(new_x) # define your new_x here, could be either validation_x and test_x
+clf.score(X, y) # mean accuracy on the given test data and labels.
+```
+
 ## Support Vector Machine
 ## Naive Bayes
 ## Decision Tree
