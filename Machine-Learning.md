@@ -130,8 +130,66 @@ clf.fit(X, y)
 clf.predict(new_x)
 ```
 
-
 ## Support Vector Machine
+
+**Support vector machine (SVM)** is a supervised learning method for classification, regression and outliers detection. (Usually use for classification problem)
+
+The advantages of SVM are [[scikit-Learn SVM](https://scikit-learn.org/stable/modules/svm.html)]:
+> * Effective in high dimensional spaces.
+> * Still effective in cases where number of dimensions is greater than the number of samples.
+> * Uses a subset of training points in the decision function (called support vectors), so it is also memory efficient.
+> * Versatile: different Kernel functions can be specified for the decision function. Common kernels are provided, but it is also possible to specify custom kernels.
+
+The Disadvantages of SVM are [[scikit-Learn SVM](https://scikit-learn.org/stable/modules/svm.html)]:
+> * If the number of features is much greater than the number of samples, avoid over-fitting in choosing Kernel functions and regularization term is crucial.
+> * SVMs do not directly provide probability estimates, these are calculated using an expensive five-fold cross-validation (see Scores and probabilities, below).
+
+**The fundamental idea of SVM:**
+
+Image for a classification problem, we can easily find infinite lines that separate the data successfully. But which one should we consider the best classification?
+<img width="337" alt="image" src="https://user-images.githubusercontent.com/19599458/159833835-2e0546d4-da84-4ef3-af08-789e13e7e6a4.png">
+
+Try to think about in two questions: 
+> 1. What if there is a point far away from the boundary and on the wrong side?
+> 2. What if there is a point on the right side of the boundary, but very close to it?
+
+**We need a classifier that maximize the distance between nearest data point!**
+
+<img width="360" alt="image" src="https://user-images.githubusercontent.com/19599458/159837083-5d53eef8-1b30-4c5a-a03d-71fbc0c533e8.png">
+
+In above plot, we see that line C has the maximum margin, thus C is the best line (hyperplane) to choose
+
+<img width="373" alt="image" src="https://user-images.githubusercontent.com/19599458/159837976-847adc8f-3c7c-4f33-be86-5874d0cc2c5a.png">
+
+In above plot, Although B seems to have the larger margin than A, however, we still choose A. Since in SVM, the accuracy is prior to margin maximization. We don't need to consider outliers that make the separation impossible since SVM has a feature to ignore outliers which makes it robust. 
+
+Consider what if there is no outlier and the data still seems non-separable?
+
+<img width="347" alt="image" src="https://user-images.githubusercontent.com/19599458/159838652-e1dd2bcb-264a-4def-90a4-052d92259f05.png">
+
+We can solve this by creating a new axis z = x^2 + y^2 
+
+<img width="353" alt="image" src="https://user-images.githubusercontent.com/19599458/159838771-df3ccd8d-81c0-4730-b8fd-40c7e1d2450c.png">
+
+This is called kernel trick. SVM kernel is a function that takes low dimensional input space and transforms it to a higher dimensional space i.e. it converts not separable problem to separable problem [[by sunil](https://www.analyticsvidhya.com/blog/2017/09/understaing-support-vector-machine-example-code/#h2_5)]
+
+Kernel functions:
+> 1. Linear
+> 2. Polynomial
+> 3. rbf
+> 4. sigmoid tanh
+
+Sklearn code: 
+
+```
+from sklearn import svm
+X = #
+y = #
+clf = svm.SVC()
+clf.fit(X,y)
+clf.predict(new_X)
+```
+
 ## Naive Bayes
 
 **Naive Bayes** assumes that all features are independent. 
