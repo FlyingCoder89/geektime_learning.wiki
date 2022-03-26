@@ -296,6 +296,9 @@ Three types of this idea:
 > 2. Boosting: combining "weak" learners into a "strong" learner
 > 3. Super Learner: Using cross-validation to create a combined learner that does as well as the best learner in ensemble
 
+![image](https://user-images.githubusercontent.com/19599458/160217986-bba290d7-2a9a-4ce5-b9bd-6c7fd473493d.png)
+
+
 **Bagging:** In averaging methods, the driving principle is to build several estimators independently and then to average their predictions. On average, the combined estimator is usually better than any of the single base estimator because its variance is reduced [[scikit-learn ensemble method](https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier)]
 
 > ### Random Forest
@@ -316,7 +319,21 @@ clf = clf.fit(X, Y)
 
 **Boosting:** In boosting methods, base estimators are built sequentially and one tries to reduce the bias of the combined estimator. The motivation is to combine several weak models to produce a powerful ensemble. [[scikit-learn ensemble method](https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier)]
 
+Algorithm: 
+> Step 1: The base algorithm reads the data and assigns equal weight to each sample observation.
+> Step 2: False predictions made by the base learner are identified. In the next iteration, these false predictions are assigned to the next base learner with a higher weightage on these incorrect predictions.
+> Step 3: Repeat step 2 until the algorithm can correctly classify the output.
+
 ### AdaBoost
+
+Algorithm:
+> 1. Initialize the dataset and assign equal weight to each of the data point.
+> 2. Provide this as input to the model and identify the wrongly classified data points.
+> 3. Increase the weight of the wrongly classified data points.
+> 4. go to (2) until satisfied
+
+### Gra
+
 ### XGBoost
 ### CatBoost
 
