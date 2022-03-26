@@ -288,8 +288,22 @@ Compare to Gini, Entropy is more sensitive to impurity. Therefore, in higher dim
 > > * Mean Absolute Error 
 
 ## Ensemble Learning
-## Random Forest
-## Super-Learner
+
+**Ensemble Methods** aim to combine multiple predictors to achieve better performance than each individual predictor could on its own.
+
+Three types of this idea: 
+> 1. Bootstrap aggregating (bagging): improving predictions in high variance, low bias datasets
+> 2. Boosting: combining "weak" learners into a "strong" learner
+> 3. Super Learner: Using cross-validation to create a combined learner that does as well as the best learner in ensemble
+
+
+
+### Random Forest
+### AdaBoost
+### XGBoost
+### CatBoost
+### Super-Learner
+
 ## K-Nearest Neighbor 
 ## Neural Network 
 # Unsupervised Learning
