@@ -296,13 +296,36 @@ Three types of this idea:
 > 2. Boosting: combining "weak" learners into a "strong" learner
 > 3. Super Learner: Using cross-validation to create a combined learner that does as well as the best learner in ensemble
 
+**Bagging:** In averaging methods, the driving principle is to build several estimators independently and then to average their predictions. On average, the combined estimator is usually better than any of the single base estimator because its variance is reduced [[scikit-learn ensemble method](https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier)]
 
+> ### Random Forest
+> **Random Forest:** A popular ensemble method is to combine multiple decision trees (typically via bagging, but other methods also exist), leading to a random forest family of models. Algorithm is blow:
 
-### Random Forest
+> <img width="568" alt="image" src="https://user-images.githubusercontent.com/19599458/160216416-ccb189e2-324e-4dbf-8d62-29c567b9a4e9.png">
+
+> There are many different types of trees:
+> > For example : Bayesian auto-regressive trees (BART) use Gibbs sampling to generate posterior samples (sample one tree out of 200 given the others are fixed). Prior favors "small" trees.
+
+```
+from sklearn.ensemble import RandomForestClassifier
+X = #
+Y = #
+clf = RandomForestClassifier()
+clf = clf.fit(X, Y)
+```
+
+**Boosting:** In boosting methods, base estimators are built sequentially and one tries to reduce the bias of the combined estimator. The motivation is to combine several weak models to produce a powerful ensemble. [[scikit-learn ensemble method](https://scikit-learn.org/stable/modules/ensemble.html#voting-classifier)]
+
 ### AdaBoost
 ### XGBoost
 ### CatBoost
+
 ### Super-Learner
+
+<img width="569" alt="image" src="https://user-images.githubusercontent.com/19599458/160216868-ae2ebc27-9c6e-4f26-b43b-14aa188cfe5f.png">
+
+<img width="800" alt="image" src="https://user-images.githubusercontent.com/19599458/160216938-add0dc5c-8536-40a9-baf0-e349f9e56e83.png">
+
 
 ## K-Nearest Neighbor 
 ## Neural Network 
